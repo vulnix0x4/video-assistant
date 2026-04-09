@@ -1,0 +1,72 @@
+<!-- src/options/options.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Assistant — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="settings-container">
+    <h1>Video Assistant Settings</h1>
+
+    <section>
+      <h2>API Configuration</h2>
+
+      <div class="field">
+        <label for="api-key">OpenRouter API Key</label>
+        <div class="input-row">
+          <input type="password" id="api-key" placeholder="sk-or-v1-..." />
+          <button id="toggle-key" class="small-btn">Show</button>
+        </div>
+        <p class="hint">Get your key at <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></p>
+      </div>
+
+      <div class="field">
+        <label for="model-id">Model ID</label>
+        <input type="text" id="model-id" placeholder="google/gemma-4-31b" />
+        <p class="hint">Enter any model ID from <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a></p>
+        <div class="model-chips" id="model-chips"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Behavior</h2>
+
+      <div class="toggle-row">
+        <label for="avoid-spoilers">Avoid spoilers</label>
+        <input type="checkbox" id="avoid-spoilers" />
+      </div>
+
+      <div class="toggle-row">
+        <label for="auto-pause">Auto-pause video while asking</label>
+        <input type="checkbox" id="auto-pause" />
+      </div>
+
+      <div class="toggle-row">
+        <label for="show-hint">Show keyboard shortcut hint</label>
+        <input type="checkbox" id="show-hint" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Appearance</h2>
+
+      <div class="field">
+        <label>Default overlay position</label>
+        <div class="position-picker" id="position-picker">
+          <button data-pos="top-left">Top Left</button>
+          <button data-pos="top-right">Top Right</button>
+          <button data-pos="bottom-left">Bottom Left</button>
+          <button data-pos="bottom-right">Bottom Right</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script type="module" src="options.ts"></script>
+</body>
+</html>
