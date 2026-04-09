@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Video Assistant",
+  "version": "0.1.0",
+  "description": "Ask AI-powered questions about any video you're watching",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.netflix.com/*",
+    "https://www.disneyplus.com/*",
+    "https://www.hulu.com/*",
+    "https://www.amazon.com/gp/video/*",
+    "https://www.primevideo.com/*",
+    "https://api.themoviedb.org/*",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*",
+        "https://www.netflix.com/watch/*",
+        "https://www.disneyplus.com/video/*",
+        "https://www.hulu.com/watch/*",
+        "https://www.amazon.com/gp/video/detail/*",
+        "https://www.primevideo.com/detail/*"
+      ],
+      "js": ["src/content/index.ts"],
+      "css": []
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+Q"
+      },
+      "description": "Toggle Video Assistant overlay"
+    }
+  }
+}
